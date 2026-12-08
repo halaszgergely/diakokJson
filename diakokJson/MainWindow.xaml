@@ -5,16 +5,41 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:diakokJson"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="Diákok" Height="450" Width="800">
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="100" />
-            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
-        
-        <StackPanel Grid.Column="0" Background="LightGray">
-            <Button Content="JSON File feldolgozása" Margin="10" Click="Button_Click"/>
+        <StackPanel Grid.Column="0">
+            <Button Click="feldolgozas" Content="JSON file feldolgozása" Margin="10"/>
+
+            <Label Content="Vezetéknév: "/>
+            <TextBox x:Name="vezeteknev" Margin="5"/>
+
+            <Label Content="Keresztnév: "/>
+            <TextBox x:Name="keresztnev" Margin="5"/>
+
+            <Label Content="Telefonszám: "/>
+            <TextBox x:Name="telefonszam" Margin="5"/>
+
+            <Label Content="Email cím: "/>
+            <TextBox x:Name="emailcim" Margin="5"/>
+
+            <Label Content="Zsebpénz: "/>
+            <TextBox x:Name="zsebpenz" Margin="5"/>
+
+            <Label Content="Telefon típus: "/>
+            <ComboBox x:Name="telefontipus" Margin="5">
+
+                <ComboBoxItem Content="iPhone"/>
+                <ComboBoxItem Content="Android"/>
+                <ComboBoxItem Content="Egyéb"/>
+            </ComboBox>
+            <Button Click="hozzaadas" Content="Hozzáadás" Margin="5"/>
         </StackPanel>
-        <DataGrid Grid.Column="1"></DataGrid>
+        <DataGrid x:Name="dataGrid" Grid.Column="1">
+
+        </DataGrid>
     </Grid>
 </Window>
