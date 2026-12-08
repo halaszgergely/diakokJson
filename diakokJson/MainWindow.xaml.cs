@@ -4,6 +4,7 @@ using System.IO;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Windows;
+using System.Windows.Controls;
 
 namespace diakokJson
 {
@@ -52,7 +53,8 @@ namespace diakokJson
         List<Diak> diakok = new List<Diak>();
         private void feldolgozas(object sender, RoutedEventArgs e)
         {
-            string jsonfile = File.ReadAllText("diakok.json");
+            //ha nem így adom meg akkor a debug mappában lévőt olvassa be
+            string jsonfile = File.ReadAllText("C:\\Users\\hgery\\source\\repos\\diakokJson\\diakokJson\\diakok.json");
             diakok = JsonSerializer.Deserialize<List<Diak>>(jsonfile);
             dataGrid.ItemsSource = diakok;
         }
@@ -65,17 +67,72 @@ namespace diakokJson
                 Diak ujdiak = new Diak(nev, telefonszam.Text, emailcim.Text, int.Parse(zsebpenz.Text), telefontipus.Text);
                 diakok.Add(ujdiak);
                 dataGrid.Items.Refresh();
-                var options = new JsonSerializerOptions
-                {
-                    WriteIndented = true,
-                    Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
-                };
-                string fajlba = JsonSerializer.Serialize<List<Diak>>(diakok, options);
-                File.WriteAllText("diakok.json", fajlba);
+                //var options = new JsonSerializerOptions { WriteIndented = true, 
+                //Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping};
+                //string fajlba = JsonSerializer.Serialize<List<Diak>>(diakok, options);
+                //File.WriteAllText("diakok.json", fajlba);
+                jsonkiiras();
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message, "Hiba", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+        private void jsonkiiras()
+        {
+            var options = new JsonSerializerOptions
+            {
+                WriteIndented = true,
+                Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+            };
+            string fajlba = JsonSerializer.Serialize<List<Diak>>(diakok, options);
+            File.WriteAllText("diakok.json", fajlba);
+        }
+        private void torles(object sender, RoutedEventArgs e)
+        {
+            if (dataGrid.SelectedItem is Diak)
+            {
+                diakok.Remove((Diak)dataGrid.SelectedItem);
+                dataGrid.Items.Refresh();
+                jsonkiiras();
+            }
+        }
+
+        private void modositas(object sender, RoutedEventArgs e)
+        {
+            if (dataGrid.SelectedItem is Diak)
+            {
+                try
+                {
+                    Diak d = (Diak)dataGrid.SelectedItem;
+                    d.név.vezetéknév = vezeteknev.Text;
+                    d.név.keresztnév = keresztnev.Text;
+                    d.telefonszám = telefonszam.Text;
+                    d.emailcím = emailcim.Text;
+                    d.zsebpénz = int.Parse(zsebpenz.Text);
+                    d.telefonTípus = telefontipus.Text;
+
+                    dataGrid.Items.Refresh();
+                    jsonkiiras();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message, "Hiba", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
+
+        private void betoltes(object sender, SelectionChangedEventArgs e)
+        {
+            if (dataGrid.SelectedItem is Diak)
+            {
+                Diak d = (Diak)dataGrid.SelectedItem;
+                vezeteknev.Text = d.név.vezetéknév;
+                keresztnev.Text = d.név.keresztnév;
+                telefonszam.Text = d.telefonszám;
+                emailcim.Text = d.emailcím;
+                zsebpenz.Text = d.zsebpénz.ToString();
+                telefontipus.Text = d.telefonTípus;
             }
         }
     }
